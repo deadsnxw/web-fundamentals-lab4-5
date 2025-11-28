@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Форма підписника</title>
+</head>
+<body>
+
+<h1 th:text="${subscriber.id == null ? 'Додати підписника' : 'Редагувати підписника'}"></h1>
+
+<!-- Форма для створення -->
+<form th:if="${subscriber.id == null}"
+      th:object="${subscriber}"
+      th:action="@{/subscribers/save}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label>Ім'я:</label>
+        <input type="text" th:field="*{name}" required />
+    </div>
+    <div>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required />
+    </div>
+    <div>
+        <label>Username:</label>
+        <input type="text" th:field="*{username}" required />
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input type="password"
+               th:field="*{password}"
+               placeholder="Введіть пароль" />
+    </div>
+    <button type="submit">Зберегти</button>
+</form>
+
+<!-- Форма для редагування -->
+<form th:unless="${subscriber.id == null}"
+      th:object="${subscriber}"
+      th:action="@{/subscribers/update/{id}(id=${subscriber.id})}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <div>
+        <label>Ім'я:</label>
+        <input type="text" th:field="*{name}" required />
+    </div>
+    <div>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required />
+    </div>
+    <div>
+        <label>Username:</label>
+        <input type="text" th:field="*{username}" required />
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input type="password"
+               th:field="*{password}"
+               placeholder="Залиште пустим, щоб не змінювати" />
+    </div>
+    <button type="submit">Оновити</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Список розсилок</title>
+</head>
+<body>
+<h1>Список розсилок</h1>
+
+<a th:href="@{/mailings/add}">Додати розсилку</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Тема</th>
+        <th>Дата відправки</th>
+        <th>Дії</th>
+    </tr>
+    <tr th:each="mailing : ${mailings}">
+        <td th:text="${mailing.id}"></td>
+        <td th:text="${mailing.subject}"></td>
+        <td th:text="${mailing.sendDate}"></td>
+        <td>
+            <a th:href="@{/mailings/edit/{id}(id=${mailing.id})}">Редагувати</a> |
+            <a th:href="@{/mailings/delete/{id}(id=${mailing.id})}">Видалити</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+scalar Date
+
+type Subscriber {
+  id: ID!
+  username: String
+  email: String
+  name: String
+  mailings: [Mailing]
+}
+
+type Mailing {
+  id: ID!
+  subject: String
+  content: String
+  sendDate: String
+  subscribers: [Subscriber]
+}
+
+type Query {
+  allSubscribers: [Subscriber]
+  subscriberById(id: ID!): Subscriber
+  allMailings: [Mailing]
+  mailingById(id: ID!): Mailing
+}
+
+type Mutation {
+  createSubscriber(username: String!, email: String!, name: String!, password: String): Subscriber
+  updateSubscriber(id: ID!, username: String, email: String, name: String): Subscriber
+  deleteSubscriber(id: ID!): Boolean
+
+  createMailing(subject: String!, content: String, sendDate: String, subscriberIds: [ID!]): Mailing
+  updateMailing(id: ID!, subject: String, content: String, sendDate: String, subscriberIds: [ID!]): Mailing
+  deleteMailing(id: ID!): Boolean
+}

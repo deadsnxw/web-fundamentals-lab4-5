@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Підписники</title>
+</head>
+<body>
+<h1>Список підписників</h1>
+<a th:href="@{/subscribers/new}">Додати нового підписника</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Ім'я</th>
+        <th>Email</th>
+        <th>Username</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="subscriber : ${subscribers}">
+        <td th:text="${subscriber.id}">1</td>
+        <td th:text="${subscriber.name}">Ім'я</td>
+        <td th:text="${subscriber.email}">email@</td>
+        <td th:text="${subscriber.username}">user</td>
+        <td>
+            <a th:href="@{/subscribers/edit/{id}(id=${subscriber.id})}">Редагувати</a>
+            <a th:href="@{/subscribers/delete/{id}(id=${subscriber.id})}">Видалити</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

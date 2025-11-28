@@ -1,0 +1,23 @@
+<form th:action="@{/mailings/save}" th:object="${mailing}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Subject:</label>
+    <input type="text" th:field="*{subject}" class="form-control"/>
+
+    <label>Content:</label>
+    <textarea th:field="*{content}" class="form-control"></textarea>
+
+    <label>Send Date:</label>
+    <input type="date" th:field="*{sendDate}" class="form-control"/>
+
+    <label>Subscribers:</label>
+    <select multiple th:field="*{subscribers}" class="form-control">
+        <option th:each="sub : ${subscribers}"
+                th:value="${sub.id}"
+                th:text="${sub.name + ' (' + sub.email + ')'}"
+                th:selected="${mailing.subscribers.contains(sub)}">
+        </option>
+    </select>
+
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+</form>
